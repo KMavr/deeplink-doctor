@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createRequire } from 'node:module';
-import chalk from 'chalk';
+import { styleText } from 'node:util';
 import { Command } from 'commander';
 import { runCheck } from './commands/check.js';
 import { readLinkConfig } from './parsers/expoConfig.js';
@@ -59,8 +59,10 @@ program
     }) => {
       if (options.domain && !options.remote) {
         console.warn(
-          chalk.yellow(
+          styleText(
+            'yellow',
             'Warning: --domain has no effect without --remote; no association files will be fetched',
+            { stream: process.stderr },
           ),
         );
       }
